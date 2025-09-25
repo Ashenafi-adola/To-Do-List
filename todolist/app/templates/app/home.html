@@ -1,0 +1,61 @@
+{% extends 'app/base.html' %}
+{% block content %}
+<style>
+    .divs{
+        border: solid rgb(228, 228, 228) 1px;
+        padding: 0px;
+        width: 60%;
+        margin: auto;
+        border-radius: 5px;
+        box-shadow: 2px 1px 4px;
+    }
+    .divs-header{
+        background-color: aquamarine;
+        margin: 0px;
+        padding: 10px;
+        font-weight: bold;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+    }
+    .divs-header h5{
+        margin: 0px;
+        font-weight: bold;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        display: inline-block;
+    }
+    .list{
+        padding: 8px;
+        margin: 2px;
+        border: solid rgb(166, 152, 214) 1px;
+        border-radius: 3px;
+    }
+    button{
+        height: 30px;
+        float: right;
+        margin: -4px;
+    }
+    button a{
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+    }
+</style>
+<div class="main">
+    <div class="divs">
+        <div class="divs-header">
+            <h5>All To Do List</h5>
+            <button><a href="{% url 'createTodolist' %}">New +</a></button>
+        </div>
+        {% if ToDoList %}
+            {% for todo in ToDoList %}
+                <div class="list">
+                    <a href="{% url 'item' todo.id %}">{{todo}}</a>
+                    <span style="float: right;">{{todo.date}}</span>
+                </div>
+
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

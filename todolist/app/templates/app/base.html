@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+    <style>
+        body, html{
+            margin: 0px;
+            background-color: #faf3f3;
+        }
+        
+        nav {
+            width: 100%;
+            padding: 10px;
+            background: #00ff00;
+            height: 50px;
+        }
+
+        nav h3 {
+            float: left;
+            padding-bottom: 5px;
+            display: inline;
+        }
+        nav h4 {
+            float: right;
+            padding-bottom: 5px;
+            display: inline;
+            margin-right: 40px;
+        }
+        nav h3 a{
+            text-decoration: none;
+        }
+        nav a{
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+    <nav>
+        <h3><a href="{% url 'home' %}">My ToDo</a></h3>
+        <h4><a href="{% url 'logout' %}">Logout</a></h4>
+    </nav>
+            
+    <hr>
+    <div>
+        {% block content %}
+
+        {% endblock %}
+    </div>
+</body>
+</html>

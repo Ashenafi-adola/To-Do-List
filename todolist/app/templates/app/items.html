@@ -1,0 +1,85 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<style>
+    form{
+        border: solid rgb(228, 228, 228) 1px;
+        padding: 0px;
+        width: 60%;
+        margin: auto;
+        border-radius: 5px;
+        box-shadow: 2px 1px 4px;
+    }
+    .form-header{
+        padding: 10px;
+        background-color: aquamarine;
+    }
+    .delete{
+        float: right;
+        background-color: red;
+        border: none;
+        color: white;
+        padding: 5px;
+        border-radius: 5px;
+    }
+    .lists{
+        padding: 10px;
+    }
+    .each{
+    }
+    .check{
+        width: 25px;
+        height: 25px;
+        margin: 0px;
+    }
+    .list{
+        height: 19px;
+        width: 85%;
+        margin: 0px;
+        vertical-align: top;
+        border: solid rgb(230, 230, 230) 1px;
+    }
+    .toadd{
+        padding: 10px;
+    }
+    .addnew{
+        height: 25px;
+        margin-right: -5px;
+    }
+    .newitem{
+        height: 20px;
+        margin: 0px;
+    }
+    .save{
+        height: 25px;
+        margin-left: 10px;
+        margin-bottom: 10px;
+    }
+</style>
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="form-header">
+            <h4 style="display: inline;">{{todo}}</h4>
+            <button type="submit" name="delete" value="delete" class="delete" >DELETE</button>
+        </div>
+        <div class="lists">
+            {% for list in lists %}
+                {% if list.complete == True %}
+                    <div class="each">
+                        <input type="checkbox" value="clicked" name="c{{list.id}}" checked class="check"><input type="text" value="{{list}}" class="list">
+                    </div>
+                {% else %}
+                    <div class="each">
+                        <input type="checkbox" name="c{{list.id}}" value="clicked" class="check"><input type="text" value="{{list}}" class="list">
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="toadd">
+        <button type="submit" name="addnew" value="addnew" class="addnew">Add item</button>
+        <input type="text" name="newitem" class="newitem">
+        </div>
+        <button type="submit" name="save" value="save" class="save">Save</button>
+    </form>
+</div>
+{% endblock %}

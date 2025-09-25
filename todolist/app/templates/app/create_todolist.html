@@ -1,0 +1,64 @@
+{% extends 'app/base.html' %}
+
+{% block title %}
+Create To do list
+{% endblock %}
+
+{% block content %}
+<style>
+    .form {
+    width: 300px;
+    padding: 30px;
+    background: #fff;
+    box-shadow: 5px 5px 10px rgb(0, 0, 0, .2);
+    margin: 10% auto;
+    border-radius: 5px;
+}
+
+.form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form input{
+    width: 85%;
+    padding: 10px 15px;
+    border: none;
+    border: 1px solid #dde;
+    margin: 8px ;
+    border-radius: 3px;
+}
+.form textarea{
+    width: 85%;
+    height: 30px;
+    padding: 10px 15px;
+    border: none;
+    border: 1px solid #dde;
+    margin: 8px ;
+    border-radius: 3px;
+}
+.form input:focus {
+    border-color: #19f;
+    transition: 0.5s;
+}
+
+.form button {
+    width: 25%;
+    height: 40px;
+    border: none;
+    outline: none;
+    background: #19f;
+    color: #fff;
+    margin-top: 15px;
+    border-radius: 3px;
+    box-shadow: 0 2px 3px rgb(0, 0, 0, .2);
+    cursor: pointer;
+}
+</style>
+<form action="" method="post" class="form">
+    {% csrf_token %}
+    <h2>Create new to do list</h2>
+    {{form.as_p}}
+    <button type="submit">Create</button>
+</form>
+{% endblock %}
