@@ -95,5 +95,6 @@ def createTodolist(request):
             return redirect('home')
     context = {
         'form':form
+        
     }
     return render(request, 'app/create_todolist.html',context)
